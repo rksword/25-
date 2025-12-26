@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="qd.it.springbootstudy.mapper.StudentMapper" >
+  <resultMap id="BaseResultMap" type="qd.it.springbootstudy.entity.Student" >
+    <id column="student_id" property="studentId" jdbcType="INTEGER" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="age" property="age" jdbcType="INTEGER" />
+    <result column="gender" property="gender" jdbcType="CHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    student_id, name, age, gender
+  </sql>
+
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" >
+    select 
+    <include refid="Base_Column_List" />
+    from student
+    where student_id = #{studentId,jdbcType=INTEGER}
+  </select>
+
+
+  <select id="selectByName" resultMap="BaseResultMap">
+    select * from student where name=#{name}
+  </select>
+
+
+  <select id="selectAll" resultMap="BaseResultMap">
+    select * from student
+  </select>
+
+
+
+  <select id="selectByNameAndAge" resultMap="BaseResultMap" parameterType="qd.it.springbootstudy.entity.Student">
+    select * from student
+    <where>
+      <if test="name != null and name!=''">
+        name=#{name}
+      </if>
+      <if test="age != null ">
+        and age= #{age}
+      </if>
+    </where>
+
+
+  </select>
+
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+    delete from student
+    where student_id = #{studentId,jdbcType=INTEGER}
+  </delete>
+
+  <insert id="insert" parameterType="qd.it.springbootstudy.entity.Student" >
+    insert into student (student_id, name, age, gender)
+    values (#{studentId,}, #{name}, #{age}, #{gender})
+  </insert>
+
+  <insert id="insertSelective" parameterType="qd.it.springbootstudy.entity.Student" >
+    insert into student
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="studentId != null" >
+        student_id,
+      </if>
+      <if test="name != null" >
+        name,
+      </if>
+      <if test="age != null" >
+        age,
+      </if>
+      <if test="gender != null" >
+        gender,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="studentId != null" >
+        #{studentId,jdbcType=INTEGER},
+      </if>
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="age != null" >
+        #{age,jdbcType=INTEGER},
+      </if>
+      <if test="gender != null" >
+        #{gender,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="qd.it.springbootstudy.entity.Student" >
+    update student
+    <set >
+      <if test="name != null" >
+        name = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="age != null" >
+        age = #{age,jdbcType=INTEGER},
+      </if>
+      <if test="gender != null" >
+        gender = #{gender,jdbcType=CHAR},
+      </if>
+    </set>
+    where student_id = #{studentId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="qd.it.springbootstudy.entity.Student" >
+    update student
+    set name = #{name,jdbcType=VARCHAR},
+      age = #{age,jdbcType=INTEGER},
+      gender = #{gender,jdbcType=CHAR}
+    where student_id = #{studentId,jdbcType=INTEGER}
+  </update>
+</mapper>
